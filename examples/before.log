@@ -1,0 +1,8 @@
+2027-01-01 10:00:00.001 INFO (MainThread) [homeassistant.core] Starting synthetic example
+2027-01-01 10:01:00.456 ERROR (MainThread) [homeassistant.components.ecovacs] Authentication failed for synthetic user
+2027-01-01 10:02:15.000 WARNING (MainThread) [homeassistant.components.ecovacs] Connection timeout
+Traceback (most recent call last):
+  File "/fictional/path", line 8, in example
+2027-01-01 10:03:00.000 WARNING (MainThread) [homeassistant.components.ecovacs] Connection timeout
+2027-01-01 10:12:00.000 ERROR (MainThread) [homeassistant.components.mqtt] Connection refused
+2027-01-01 10:30:00.000 INFO (MainThread) [homeassistant.core] End synthetic example
