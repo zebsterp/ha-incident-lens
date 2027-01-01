@@ -1,0 +1,3 @@
+2027-01-01 11:00:00.000 INFO (MainThread) [homeassistant.core] Starting synthetic example
+2027-01-01 11:03:00.000 WARNING (MainThread) [homeassistant.components.ecovacs] Connection timeout
+2027-01-01 11:30:00.000 INFO (MainThread) [homeassistant.core] End synthetic example
