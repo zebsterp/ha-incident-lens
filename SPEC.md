@@ -1,0 +1,9 @@
+# HA Incident Lens — 0.1.1 prototype
+
+Goal: help Home Assistant users understand recurring warning/error patterns and whether a change improved them, using exported Core logs even while HA is unavailable. Unlike live dashboards and LLM-backed analyzers, this is a standalone, deterministic, offline tool. No HA connection, token, external API, or configuration access is required.
+
+Scope: parse common documented Core log header format; group WARNING/ERROR/CRITICAL by integration/component and a fixed heuristic category; show counts and relative minute buckets; compare two independent logs with counts and observed hourly rates; provide an optional structured report. No original log lines or exception messages in output. Never claim a detected category proves root cause. Explicit unknown and partial coverage. No automatic changes, no uploads, no global log collection.
+
+Inputs: user-selected UTF-8 logs or stdin. Raw lines bounded; malformed headers and oversize inputs counted. Relative minutes measured from earliest parsed header; coverage is duration between parsed header times, not proof of continuous activity. Compare only observed rates, not absolute timestamps. Mixed timestamp styles are rejected. Integration domain is preserved for built-in `homeassistant.components` and `custom_components` namespaces; other namespaces generalized. Review export before sharing; integration presence and timing may be sensitive.
+
+Acceptance: sample and tests run offline with Python 3.10+ and standard library only; malformed/no headers produce explicit failure; duplicate warnings aggregated; timestamps include seconds and optional timezone; credentials, URLs, paths and traceback payload never appear in reports; compare unequal durations honestly, no division by zero. No real home logs in source. README English and Russian; release checklist; CI tests Linux/Windows/macOS. This preliminary implementation is not a HACS integration and not evidence of adoption.
